@@ -1,13 +1,11 @@
 # cicle
 
-Protótipo de alta fidelidade do **Cicle**: triagem de resíduos com confirmação humana.
+Protótipo de alta fidelidade do **cicle**: triagem de resíduos com confirmação humana.
 A câmera do tablet identifica o resíduo na esteira, o triador confirma ou corrige com poucos toques, e o gestor transforma esse dado em valor (estoque, venda e crédito de reciclagem).
 
-Projeto da disciplina na Afya São Lucas, equipe Cicle.
+**projeto em equipe, Afya São Lucas** · HTML, CSS, JavaScript · [ver no ar](https://vhbrilhante.github.io/cicle/) · [portfólio](https://vhbrilhante.github.io/portifolio/)
 
-**Ver o protótipo: [vhbrilhante.github.io/cicle](https://vhbrilhante.github.io/cicle/)**
-
-## Como abrir
+## Rodar
 
 Não há instalação nem build. Acesse o link acima ou abra `index.html` no navegador. Cada push na `main` publica de novo no GitHub Pages.
 
