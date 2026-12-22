@@ -1,17 +1,62 @@
 # cicle
 
-Protótipo de alta fidelidade do **cicle**: triagem de resíduos com confirmação humana.
-A câmera do tablet identifica o resíduo na esteira, o triador confirma ou corrige com poucos toques, e o gestor transforma esse dado em valor (estoque, venda e crédito de reciclagem).
+<img src="docs/logo.svg" align="right" alt="logo do cicle" width="120" height="120">
 
-**projeto em equipe, Afya São Lucas** · HTML, CSS, JavaScript · [ver no ar](https://vhbrilhante.github.io/cicle/) · [portfólio](https://vhbrilhante.github.io/portifolio/)
+O cicle é um protótipo de triagem de resíduos com confirmação humana. A câmera do tablet identifica o item na esteira, o triador confirma ou corrige com poucos toques, e o gestor transforma esse dado em estoque, venda e crédito de reciclagem.
 
-## Rodar
+- **A câmera sugere, a pessoa decide:** todo item passa por alguém, e "não sei" é resposta válida.
+- **Perigo primeiro:** item perigoso, como uma seringa, abre um painel vermelho com sirene, e o gestor recebe o alerta.
+- **Acessível por padrão:** leitura em voz alta, alto contraste, letra maior e tempo de resposta ajustável, tudo salvo no crachá.
+- **Sem instalação:** HTML, CSS e JavaScript puros, sem build.
 
-Não há instalação nem build. Acesse o link acima ou abra `index.html` no navegador. Cada push na `main` publica de novo no GitHub Pages.
+<p align="center">
+  <a href="https://vhbrilhante.github.io/cicle/"><img src="docs/triador.webp" alt="Tablet do triador perguntando se a garrafa PET identificada está certa" width="720"></a>
+</p>
 
-As fontes (Inter Tight, Atkinson Hyperlegible e Archivo) vêm do Google Fonts. Sem internet, o protótipo funciona com as fontes do sistema.
+<p align="center">
+  <a href="https://vhbrilhante.github.io/cicle/"><b>ver no ar</b></a> · <a href="https://vhbrilhante.github.io/portifolio/">portfólio</a>
+</p>
 
-## O que tem
+---
+
+**projeto em equipe, Afya São Lucas** · HTML, CSS, JavaScript · todos os números são fictícios
+
+---
+
+## Como funciona
+
+```mermaid
+flowchart TD
+    B["entrar com crachá ou PIN"] --> C["item entra na esteira"]
+    C --> D{"a câmera reconheceu?"}
+    D -->|"sim"| E{"está certo?"}
+    D -->|"perigo"| P["painel vermelho e sirene"]
+    D -->|"não"| N{"você sabe o que é?"}
+    E -->|"sem resposta"| X["fica como não conferido"]
+    E -->|"SIM"| R["registra o item"]
+    E -->|"NÃO"| K["corrigir em 3 toques"]
+    E -->|"tem perigo aqui"| P
+    N -->|"eu sei"| K
+    N -->|"não sei"| F["foto vai para o gestor"]
+    P -->|"SIM"| G["registra e avisa o gestor"]
+    P -->|"NÃO"| K
+    K --> R
+```
+
+1. O triador entra com o crachá, e o tablet carrega as preferências de acessibilidade dele.
+2. Cada item da esteira cai em um de três painéis: conferir, perigo ou não identificado.
+3. Depois da resposta, a esteira traz o próximo item. No fim do turno sai o boletim (BU).
+4. O gestor acompanha volume, alertas, rotas e vendas em outra tela, no computador.
+
+<p align="center">
+  <img src="docs/gestor.webp" alt="Visão geral do gestor com itens triados, triagem por hora, alertas de risco e rotas" width="720">
+</p>
+
+## Uso
+
+Acesse o [link do protótipo](https://vhbrilhante.github.io/cicle/) ou abra `index.html` no navegador. PINs de teste: `0417`, `0522` e `0631`.
+
+<details><summary><b>O que testar em cada tela</b></summary>
 
 A tela de apresentação mostra o dispositivo no centro, as seções à esquerda e, à direita, a decisão de design de cada tela com o que testar.
 
@@ -35,6 +80,21 @@ A tela de apresentação mostra o dispositivo no centro, as seções à esquerda
 | G2 · Estoque e vendas | Filtros, escolha de oferta, confirmação de venda com carregamento e estado vazio (vidro sem comprador). |
 | G3 · Equipe e acessibilidade | Perfil de acessibilidade de cada triador, salvo no crachá. |
 
+</details>
+
+<details><summary><b>Estrutura das pastas e publicação</b></summary>
+
+```
+index.html      shell de apresentação
+css/app.css     tokens, componentes e telas
+js/icons.js     ícones Phosphor (regular, MIT) e logo
+js/app.js       estado, telas, microinterações e acessibilidade
+```
+
+Cada push na `main` publica de novo no GitHub Pages. As fontes (Inter Tight, Atkinson Hyperlegible e Archivo) vêm do Google Fonts. Sem internet, o protótipo funciona com as fontes do sistema.
+
+</details>
+
 ## Acessibilidade
 
 O tablet é compartilhado, então as preferências ficam no **crachá**. O gestor configura uma vez (G3) e o tablet se ajusta quando a pessoa entra. O triador também pode mudar pelo botão de acessibilidade na barra.
@@ -51,7 +111,21 @@ O tablet é compartilhado, então as preferências ficam no **crachá**. O gesto
 - Leitor de tela: toasts e perigo são anunciados (`aria-live` e `role="alert"`); switches, rádios e diálogos têm papéis ARIA.
 - Ícone e palavra sempre juntos; cor nunca carrega a informação sozinha.
 
-## Microinterações
+## Design
+
+<details><summary><b>Design system</b></summary>
+
+Os tokens vêm do design system do Kite (base shadcn/ui, zinc): preto e branco na estrutura, verde `#15803D` para confirmar, vermelho da marca `#ED1C24`, e verde, laranja e vermelho só para grupos de risco. Raios 0 (badges, tabelas, controles do desktop), 16 e 20 (botões do tablet, alertas e cards). Ícones Phosphor no peso regular, embutidos em `js/icons.js`.
+
+Botões seguem um sistema só (`.btn` + variante + tamanho):
+
+- Variantes: `btn-primary`, `btn-outline`, `btn-strong`, `btn-danger`, `btn-ink`, `btn-ghost`.
+- Tamanhos do tablet: `btn-xl` (128 px), `btn-lg` (80), `btn-md` (64), `btn-sm` (52).
+- Tamanho do desktop: `btn-d` (36, reto).
+
+</details>
+
+<details><summary><b>Microinterações</b></summary>
 
 - Esteira em movimento; o item entra, a caixa de detecção "trava" e o painel sai do estado "Identificando…".
 - Botões com escala ao toque e ondulação; contadores que pulam ao registrar.
@@ -65,23 +139,4 @@ O tablet é compartilhado, então as preferências ficam no **crachá**. O gesto
 
 Os carregamentos são feitos em CSS, sem biblioteca.
 
-## Design system
-
-Os tokens vêm do design system do Kite (base shadcn/ui, zinc): preto e branco na estrutura, verde `#15803D` para confirmar, vermelho da marca `#ED1C24`, e verde, laranja e vermelho só para grupos de risco. Raios 0 (badges, tabelas, controles do desktop), 16 e 20 (botões do tablet, alertas e cards). Ícones Phosphor no peso regular, embutidos em `js/icons.js`.
-
-Botões seguem um sistema só (`.btn` + variante + tamanho):
-
-- Variantes: `btn-primary`, `btn-outline`, `btn-strong`, `btn-danger`, `btn-ink`, `btn-ghost`.
-- Tamanhos do tablet: `btn-xl` (128 px), `btn-lg` (80), `btn-md` (64), `btn-sm` (52).
-- Tamanho do desktop: `btn-d` (36, reto).
-
-## Estrutura
-
-```
-index.html      shell de apresentação
-css/app.css     tokens, componentes e telas
-js/icons.js     ícones Phosphor (regular, MIT) e logo
-js/app.js       estado, telas, microinterações e acessibilidade
-```
-
-Todos os números são fictícios.
+</details>
